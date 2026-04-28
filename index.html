@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Isabelle Tugayli Coaching</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ivory: #faf7f2;
+    --warm: #f0e9df;
+    --blush: #e8c5b8;
+    --rose: #c4806a;
+    --deep-rose: #a3614e;
+    --plum: #2e1f1a;
+    --mid: #7a6560;
+    --light: #d4c5be;
+    --sage: #8a9e8c;
+    --sage-light: #edf2ed;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ivory);
+    color: var(--plum);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--warm); }
+  ::-webkit-scrollbar-thumb { background: var(--blush); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.4rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(250,247,242,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--warm);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--plum);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo em { font-style: italic; color: var(--rose); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--mid);
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-cta {
+    border: 1px solid var(--plum) !important;
+    color: var(--plum) !important;
+    padding: 0.55rem 1.3rem;
+  }
+  .nav-cta:hover { background: var(--plum); color: var(--ivory) !important; }
+
+  /* HERO — editorial split */
+  .hero {
+    min-height: 100vh;
+    padding-top: 72px;
+    display: grid;
+    grid-template-columns: 55% 45%;
+    position: relative;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 5rem 7rem 6rem;
+    position: relative;
+  }
+
+  /* Decorative vertical line */
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 15%; bottom: 15%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--blush), transparent);
+  }
+
+  .hero-issue {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-issue::before {
+    content: '';
+    width: 3rem; height: 1px;
+    background: var(--rose);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 400;
+    line-height: 1.12;
+    color: var(--plum);
+    margin-bottom: 2rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .hero-sub {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--mid);
+    max-width: 420px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .btn-filled {
+    background: var(--plum);
+    color: var(--ivory);
+    border: 1px solid var(--plum);
+    padding: 0.9rem 2rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-filled:hover { background: var(--rose); border-color: var(--rose); }
+  .btn-outline {
+    background: transparent;
+    color: var(--plum);
+    border: 1px solid var(--light);
+    padding: 0.9rem 2rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--plum); }
+
+  /* Hero right — warm panel */
+  .hero-right {
+    background: var(--warm);
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 7rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: 'I';
+    font-family: 'Playfair Display', serif;
+    font-size: 28rem;
+    color: rgba(196,128,106,0.08);
+    position: absolute;
+    top: 50%; right: -2rem;
+    transform: translateY(-50%);
+    line-height: 1;
+    font-style: italic;
+    pointer-events: none;
+  }
+
+  .hero-card {
+    background: var(--ivory);
+    border: 1px solid var(--blush);
+    padding: 2rem;
+    margin-bottom: 1rem;
+    position: relative; z-index: 1;
+    transition: border-color 0.3s;
+  }
+  .hero-card:hover { border-color: var(--rose); }
+  .hero-card-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+  .hero-card-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--plum);
+    font-weight: 400;
+  }
+  .hero-card-sub {
+    font-size: 0.8rem;
+    color: var(--mid);
+    margin-top: 0.3rem;
+    line-height: 1.5;
+  }
+
+  /* MARQUEE */
+  .marquee {
+    background: var(--plum);
+    padding: 0.9rem 0;
+    overflow: hidden; white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 22s linear infinite;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    color: var(--blush);
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 9rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7rem;
+    align-items: start;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 2.5rem; height: 1px;
+    background: var(--rose);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--plum);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+  .section-body {
+    color: var(--mid);
+    line-height: 1.95;
+    font-size: 0.92rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-right { padding-top: 1rem; }
+  .specialty-list { margin-top: 2rem; }
+  .specialty-item {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid var(--warm);
+  }
+  .specialty-item:first-child { border-top: 1px solid var(--warm); }
+  .specialty-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--rose);
+    min-width: 28px;
+    padding-top: 0.1rem;
+  }
+  .specialty-text h4 {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--plum);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+  .specialty-text p {
+    font-size: 0.82rem;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  /* WORKSHOPS */
+  .workshops {
+    padding: 9rem 6rem;
+    background: var(--sage-light);
+    border-top: 1px solid rgba(138,158,140,0.2);
+    border-bottom: 1px solid rgba(138,158,140,0.2);
+  }
+  .workshops-header { margin-bottom: 4rem; }
+  .workshops-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .workshop-card {
+    background: var(--ivory);
+    border: 1px solid rgba(138,158,140,0.25);
+    padding: 2.5rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .workshop-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--sage);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: top;
+  }
+  .workshop-card:hover::before { transform: scaleY(1); }
+  .workshop-card:hover { box-shadow: 0 12px 40px rgba(44,31,26,0.08); transform: translateY(-3px); }
+  .workshop-icon { font-size: 1.6rem; margin-bottom: 1.2rem; }
+  .workshop-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--plum);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+  .workshop-card p {
+    font-size: 0.85rem;
+    color: var(--mid);
+    line-height: 1.8;
+  }
+  .workshop-tag {
+    display: inline-block;
+    background: rgba(138,158,140,0.15);
+    color: var(--sage);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  /* TESTIMONIALS — magazine pull quotes */
+  .testimonials {
+    padding: 9rem 6rem;
+  }
+  .testimonials-header { text-align: center; margin-bottom: 5rem; }
+  .testimonials-header .section-label { justify-content: center; }
+  .testimonials-header .section-label::before { display: none; }
+
+  .testi-featured {
+    background: var(--warm);
+    border: 1px solid var(--blush);
+    padding: 4rem;
+    margin-bottom: 2rem;
+    position: relative;
+    text-align: center;
+  }
+  .testi-featured::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 10rem;
+    color: var(--blush);
+    position: absolute;
+    top: -2rem; left: 2rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .testi-featured blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    color: var(--plum);
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .testi-featured cite {
+    font-style: normal;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .testi-card {
+    padding: 2rem;
+    border: 1px solid var(--warm);
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: var(--blush); }
+  .testi-stars { color: var(--rose); font-size: 0.7rem; letter-spacing: 0.15em; margin-bottom: 0.8rem; }
+  .testi-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--plum);
+    line-height: 1.75;
+    margin-bottom: 1.2rem;
+  }
+  .testi-author {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    font-weight: 500;
+  }
+
+  /* BOOKING */
+  .booking {
+    padding: 9rem 6rem;
+    background: var(--plum);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .booking::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(232,197,184,0.08);
+    pointer-events: none;
+  }
+  .booking::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(232,197,184,0.08);
+    pointer-events: none;
+  }
+  .booking .section-label { color: var(--blush); justify-content: center; }
+  .booking .section-label::before { background: var(--blush); }
+  .booking .section-title { color: var(--ivory); }
+  .booking p { color: rgba(240,233,223,0.6); margin-bottom: 3rem; font-size: 1rem; line-height: 1.9; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .btn-rose {
+    background: var(--rose);
+    color: var(--ivory);
+    border: 1px solid var(--rose);
+    padding: 1rem 2.5rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-rose:hover { background: var(--deep-rose); border-color: var(--deep-rose); }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem 6rem;
+    background: var(--plum);
+    border-top: 1px solid rgba(232,197,184,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--ivory);
+  }
+  .footer-logo em { font-style: italic; color: var(--blush); }
+  footer p { color: rgba(240,233,223,0.4); font-size: 0.75rem; letter-spacing: 0.08em; }
+
+  /* CHATBOT */
+  .chat-trigger {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    width: 58px; height: 58px;
+    background: var(--rose);
+    border-radius: 50%;
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 30px rgba(196,128,106,0.4);
+    transition: all 0.3s;
+    font-size: 1.3rem;
+  }
+  .chat-trigger:hover { background: var(--deep-rose); transform: scale(1.05); }
+  .chat-badge {
+    position: absolute; top: -4px; right: -4px;
+    width: 18px; height: 18px;
+    background: var(--plum);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem; color: var(--ivory);
+    font-family: 'Jost', sans-serif; font-weight: 500;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  .chat-window {
+    position: fixed; bottom: 6rem; right: 2rem;
+    width: 360px;
+    background: var(--ivory);
+    border: 1px solid var(--blush);
+    border-radius: 8px;
+    box-shadow: 0 20px 80px rgba(44,31,26,0.15);
+    z-index: 998;
+    display: flex; flex-direction: column;
+    max-height: 540px; overflow: hidden;
+    transform: scale(0.85) translateY(20px);
+    opacity: 0; pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .chat-window.open {
+    transform: scale(1) translateY(0);
+    opacity: 1; pointer-events: all;
+  }
+  .chat-header {
+    background: var(--plum);
+    padding: 1.1rem 1.3rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .chat-avatar {
+    width: 36px; height: 36px;
+    background: rgba(232,197,184,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--blush);
+    flex-shrink: 0;
+  }
+  .chat-header-info { flex: 1; }
+  .chat-header-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--ivory);
+    font-weight: 400;
+  }
+  .chat-header-status {
+    font-size: 0.7rem; color: rgba(240,233,223,0.55);
+    display: flex; align-items: center; gap: 0.3rem;
+  }
+  .status-dot { width: 6px; height: 6px; background: #7dff9b; border-radius: 50%; animation: pulse 2s infinite; }
+  .chat-close { background: none; border: none; color: rgba(240,233,223,0.5); cursor: pointer; font-size: 1.1rem; }
+  .chat-close:hover { color: var(--ivory); }
+
+  .demo-notice {
+    background: #fdf8ee;
+    border-bottom: 1px solid #e8d9a8;
+    padding: 0.6rem 1rem;
+    font-size: 0.72rem;
+    color: #8b7530;
+    line-height: 1.4; text-align: center;
+  }
+  .demo-notice strong { display: block; margin-bottom: 0.2rem; }
+
+  .chat-messages {
+    flex: 1; overflow-y: auto;
+    padding: 1.1rem;
+    display: flex; flex-direction: column; gap: 0.7rem;
+    max-height: 310px; scroll-behavior: smooth;
+  }
+  .chat-messages::-webkit-scrollbar { width: 3px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--blush); }
+
+  .msg {
+    max-width: 84%;
+    padding: 0.7rem 0.95rem;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    border-radius: 6px;
+    animation: msgIn 0.25s ease;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg.bot {
+    background: var(--warm);
+    color: var(--plum);
+    border: 1px solid var(--blush);
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+  }
+  .msg.user {
+    background: var(--rose);
+    color: var(--ivory);
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+  }
+  .msg.typing {
+    background: var(--warm);
+    border: 1px solid var(--blush);
+    align-self: flex-start;
+    padding: 0.9rem;
+  }
+  .typing-dots { display: flex; gap: 4px; align-items: center; }
+  .typing-dots span {
+    width: 6px; height: 6px;
+    background: var(--rose);
+    border-radius: 50%;
+    animation: typingBounce 1.2s infinite;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-5px); }
+  }
+
+  .quick-replies {
+    padding: 0.5rem 1rem 0.7rem;
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .qr-btn {
+    background: var(--ivory);
+    border: 1px solid var(--blush);
+    color: var(--plum);
+    padding: 0.4rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.76rem;
+    font-family: 'Jost', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .qr-btn:hover { background: var(--rose); color: var(--ivory); border-color: var(--rose); }
+
+  .chat-input-area {
+    padding: 0.8rem 1rem;
+    border-top: 1px solid var(--warm);
+    display: flex; gap: 0.5rem; align-items: center;
+  }
+  .chat-input {
+    flex: 1;
+    background: var(--warm);
+    border: 1px solid var(--blush);
+    border-radius: 20px;
+    padding: 0.6rem 1rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.84rem;
+    color: var(--plum);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input::placeholder { color: var(--light); }
+  .chat-input:focus { border-color: var(--rose); }
+  .chat-send {
+    width: 36px; height: 36px;
+    background: var(--rose);
+    border: none; border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .chat-send:hover { background: var(--deep-rose); }
+  .chat-send svg { width: 15px; height: 15px; fill: white; transform: translateX(1px); }
+
+  /* Animations */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 4rem 1.5rem; }
+    .hero-right { padding: 3rem 1.5rem; }
+    .about { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+    .workshops { padding: 5rem 1.5rem; }
+    .workshops-grid { grid-template-columns: 1fr; }
+    .testimonials { padding: 5rem 1.5rem; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .testi-featured { padding: 2.5rem; }
+    .booking { padding: 5rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    .chat-window { width: calc(100vw - 2rem); right: 1rem; bottom: 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Isabelle Tugayli <em>Coaching</em></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#workshops">Programs</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#booking" class="nav-cta">Work With Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-issue">Career & Life Coaching · Toronto</div>
+    <h1>
+      Unlock the career
+      <em>and life</em>
+      you deserve
+    </h1>
+    <p class="hero-sub">Isabelle Tugayli is a certified career and life coach helping professionals move from stuck and uncertain to clear, confident, and purposefully moving forward — through 1:1 coaching and transformative workshops.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-filled">Work With Me</a>
+      <a href="#testimonials" class="btn-outline">Read Stories</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-label">Speciality</div>
+      <div class="hero-card-val">Career Clarity</div>
+      <div class="hero-card-sub">For professionals feeling stuck, lost, or ready for their next chapter</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Signature Workshop</div>
+      <div class="hero-card-val">Imposter Syndrome</div>
+      <div class="hero-card-sub">Eye-opening workshops delivered to individuals and companies</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Experience</div>
+      <div class="hero-card-val">4+ Years · 20+ Reviews</div>
+      <div class="hero-card-sub">A consistent record of deep transformation and lasting results</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-inner">
+    Career Coaching &nbsp;·&nbsp; Business Mindset &nbsp;·&nbsp; Imposter Syndrome Workshops &nbsp;·&nbsp; Leadership Development &nbsp;·&nbsp; Life Direction &nbsp;·&nbsp; 1:1 Sessions &nbsp;·&nbsp; Corporate Workshops &nbsp;·&nbsp; Toronto, Canada &nbsp;·&nbsp; Career Coaching &nbsp;·&nbsp; Business Mindset &nbsp;·&nbsp; Imposter Syndrome Workshops &nbsp;·&nbsp; Leadership Development &nbsp;·&nbsp; Life Direction &nbsp;·&nbsp; 1:1 Sessions &nbsp;·&nbsp; Corporate Workshops &nbsp;·&nbsp; Toronto, Canada &nbsp;·&nbsp;
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left fade-up">
+    <div class="section-label">About Isabelle</div>
+    <h2 class="section-title">A guiding light toward <em>your</em> next chapter</h2>
+    <p class="section-body">Isabelle brings a thoughtful, client-centred approach to every session — engaging in genuine two-way dialogue, listening deeply, and using her intuition to quickly identify what's truly holding you back.</p>
+    <p class="section-body">Her coaching isn't about prescribing answers. It's about asking the questions that help you discover your own path — and then walking it with confidence.</p>
+    <a href="#booking" class="btn-filled">Book a Discovery Call</a>
+  </div>
+  <div class="about-right fade-up">
+    <div class="section-label">Areas of Focus</div>
+    <div class="specialty-list">
+      <div class="specialty-item">
+        <div class="specialty-num">i.</div>
+        <div class="specialty-text">
+          <h4>Career Direction & Transitions</h4>
+          <p>For those feeling stuck in the same role or unsure of their next step — Isabelle helps you gain clarity and build momentum.</p>
+        </div>
+      </div>
+      <div class="specialty-item">
+        <div class="specialty-num">ii.</div>
+        <div class="specialty-text">
+          <h4>Business & Entrepreneurship Mindset</h4>
+          <p>Supporting new and aspiring entrepreneurs with thought-provoking questions and real strategic insight.</p>
+        </div>
+      </div>
+      <div class="specialty-item">
+        <div class="specialty-num">iii.</div>
+        <div class="specialty-text">
+          <h4>Leadership & Personal Growth</h4>
+          <p>Developing accountability, self-awareness, and the leadership skills that create lasting professional impact.</p>
+        </div>
+      </div>
+      <div class="specialty-item">
+        <div class="specialty-num">iv.</div>
+        <div class="specialty-text">
+          <h4>Imposter Syndrome</h4>
+          <p>Isabelle's signature workshop — helping individuals and teams recognise and overcome self-doubt at its root.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSHOPS -->
+<section class="workshops" id="workshops">
+  <div class="workshops-header fade-up">
+    <div class="section-label">Programs & Workshops</div>
+    <h2 class="section-title">How we can <em>work together</em></h2>
+  </div>
+  <div class="workshops-grid">
+    <div class="workshop-card fade-up">
+      <div class="workshop-tag">Most Popular</div>
+      <div class="workshop-icon">🪞</div>
+      <h3>1:1 Coaching Sessions</h3>
+      <p>Deeply personal, collaborative sessions tailored entirely to your goals — career, business, or life direction. Isabelle listens to every nuance and guides you forward with precision.</p>
+    </div>
+    <div class="workshop-card fade-up">
+      <div class="workshop-tag">Signature Workshop</div>
+      <div class="workshop-icon">✨</div>
+      <h3>Imposter Syndrome Workshop</h3>
+      <p>A safe, insightful group experience covering the types of imposter syndrome, lived examples, and practical strategies to stop self-doubt from holding you back — for individuals and companies.</p>
+    </div>
+    <div class="workshop-card fade-up">
+      <div class="workshop-tag">Corporate</div>
+      <div class="workshop-icon">🏢</div>
+      <h3>Company Workshops</h3>
+      <p>Isabelle brings her workshops directly to teams and organisations. Past attendees describe the impact as overwhelmingly positive — a lasting shift in mindset across the whole team.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header fade-up">
+    <div class="section-label">Client Stories</div>
+    <h2 class="section-title">Words that speak for themselves</h2>
+  </div>
+
+  <div class="testi-featured fade-up">
+    <blockquote>"Isabelle is a guiding light that illuminates multiple success paths and gives me the freedom and direction to discover which path to pursue. By asking the tough questions, she helps me uncover the ways to move forward with confidence."</blockquote>
+    <cite>— Miruna, Toronto</cite>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card fade-up">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Working with Isabelle was one of the best gifts I've given myself. She helped me open up my perspective and evolve the way I think — the impact has been profound."</p>
+      <div class="testi-author">— Renee Y.</div>
+    </div>
+    <div class="testi-card fade-up">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Since working with Isabelle I've made so much progress in my business just by shifting my mindset. I'm able to see my path more clearly and feel empowered to move forward."</p>
+      <div class="testi-author">— Casey C.</div>
+    </div>
+    <div class="testi-card fade-up">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Isabelle provided an amazing workshop for our company. The feedback was overwhelmingly positive — she made a great impact on everyone who attended."</p>
+      <div class="testi-author">— Cassie B., Company Client</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="section-label">Ready to Begin?</div>
+  <h2 class="section-title">Book your <em>free</em> discovery call</h2>
+  <p>Not sure where to start? A free 20-minute discovery call is the perfect first step. We'll talk about where you are, where you want to be, and how Isabelle can help you get there.</p>
+  <a href="#" class="btn-rose" onclick="alert('Booking calendar connected to Google Calendar would open here'); return false;">Schedule a Free Call</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Isabelle Tugayli <em>Coaching</em></div>
+  <p>© 2024 Isabelle Tugayli Coaching · Toronto, Canada</p>
+  <p style="color:rgba(240,233,223,0.25); font-size:0.72rem;">Career · Life · Business Coaching</p>
+</footer>
+
+<!-- CHAT TRIGGER -->
+<button class="chat-trigger" onclick="toggleChat()" aria-label="Chat with us">
+  💬
+  <div class="chat-badge">1</div>
+</button>
+
+<!-- CHAT WINDOW -->
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">I</div>
+    <div class="chat-header-info">
+      <div class="chat-header-name">Isabelle's Assistant</div>
+      <div class="chat-header-status"><span class="status-dot"></span> Online now</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div class="demo-notice">
+    <strong>⚠️ Demo Version</strong>
+    Pre-set questions only. For full AI experience, <a href="mailto:dev@example.com" style="color:#8b7530;">talk to the developer</a>.
+  </div>
+
+  <div class="chat-messages" id="chatMessages"></div>
+
+  <div class="quick-replies" id="quickReplies">
+    <button class="qr-btn" onclick="sendQuick('What does Isabelle specialise in?')">What does Isabelle do?</button>
+    <button class="qr-btn" onclick="sendQuick('Tell me about the Imposter Syndrome workshop')">Imposter Syndrome?</button>
+    <button class="qr-btn" onclick="sendQuick('How do I book a session?')">How to book?</button>
+    <button class="qr-btn" onclick="sendQuick('Is there a free consultation?')">Free consult?</button>
+  </div>
+
+  <div class="chat-input-area">
+    <input class="chat-input" id="chatInput" type="text" placeholder="Ask something..." onkeydown="if(event.key==='Enter') sendMessage()"/>
+    <button class="chat-send" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  let chatOpen = false, chatStarted = false;
+
+  function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('chatWindow').classList.toggle('open', chatOpen);
+    document.querySelector('.chat-badge').style.display = 'none';
+    if (chatOpen && !chatStarted) { chatStarted = true; startChat(); }
+  }
+
+  function startChat() {
+    addBotMsg("Hello! 👋 Welcome to Isabelle Tugayli Coaching.", 400);
+    addBotMsg("I'm here to help you learn more about Isabelle's coaching programs. Tap a question below or type your own! ✨", 1300);
+  }
+
+  const hardcoded = {
+    "What does Isabelle specialise in?": "Isabelle specialises in **career direction & transitions**, **business mindset coaching**, **leadership development**, and her signature **Imposter Syndrome workshop**. She works with both individuals and companies across Toronto. 🪞",
+    "Tell me about the Imposter Syndrome workshop": "Isabelle's Imposter Syndrome workshop is a safe, eye-opening group experience. You'll learn the different types of imposter syndrome, recognize it in your own life, and walk away with **practical strategies** to stop self-doubt from holding you back. Available for individuals and corporate teams. ✨",
+    "How do I book a session?": "Simply click the **Work With Me** button at the top of the page or the **Schedule a Free Call** button to pick a time that works for you. You'll get instant confirmation and Isabelle will be in touch shortly! 📅",
+    "Is there a free consultation?": "Yes! Isabelle offers a **free 20-minute discovery call** for all new clients. It's a warm, no-pressure conversation to understand where you are and how she can best support you. 💛"
+  };
+
+  function addBotMsg(text, delay = 0) {
+    setTimeout(() => {
+      const typing = document.createElement('div');
+      typing.className = 'msg typing';
+      typing.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+      const msgs = document.getElementById('chatMessages');
+      msgs.appendChild(typing);
+      msgs.scrollTop = msgs.scrollHeight;
+      setTimeout(() => {
+        typing.remove();
+        const msg = document.createElement('div');
+        msg.className = 'msg bot';
+        msg.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        msgs.appendChild(msg);
+        msgs.scrollTop = msgs.scrollHeight;
+      }, 850);
+    }, delay);
+  }
+
+  function addUserMsg(text) {
+    const msgs = document.getElementById('chatMessages');
+    const msg = document.createElement('div');
+    msg.className = 'msg user';
+    msg.textContent = text;
+    msgs.appendChild(msg);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function sendQuick(text) {
+    document.getElementById('quickReplies').style.display = 'none';
+    addUserMsg(text);
+    const answer = hardcoded[text];
+    if (answer) {
+      addBotMsg(answer, 200);
+      setTimeout(() => {
+        addBotMsg("Is there anything else I can help with? Or <a href='#booking' style='color:var(--rose);'>book a free call</a> with Isabelle today! 💛", 1600);
+      }, 1900);
+    }
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    document.getElementById('quickReplies').style.display = 'none';
+    addUserMsg(text);
+
+    const matched = Object.keys(hardcoded).find(k =>
+      k.toLowerCase().includes(text.toLowerCase()) ||
+      text.toLowerCase().includes(k.toLowerCase().split(' ').slice(1, 4).join(' '))
+    );
+
+    if (matched) {
+      addBotMsg(hardcoded[matched], 200);
+      setTimeout(() => {
+        addBotMsg("Anything else? Or <a href='#booking' style='color:var(--rose);'>book a free call</a> with Isabelle! 💛", 1600);
+      }, 1900);
+    } else {
+      addBotMsg("Great question! For more details, the best next step is to <a href='#booking' style='color:var(--rose);'>book a free discovery call</a> — Isabelle will personally answer everything. 🪞", 400);
+    }
+  }
+</script>
+</body>
+</html>
